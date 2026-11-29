@@ -6,7 +6,8 @@ Usage:
     python scraper_baniola.py --max-pages 3          # test run (~90 listings)
     python scraper_baniola.py                         # full run (~195 pages)
 
-Output: data/raw/baniola_YYYYMMDD.csv  (same schema as US01, no personal data)
+Output: Web Scraping/Data/baniola_tn_cars.csv when run from Web Scraping/Scripts/
+        (same schema as US01, no personal data)
 """
 import argparse, csv, logging, random, re, sys, time
 from datetime import datetime, timedelta
@@ -176,10 +177,19 @@ def listing_cards(html):
 
 
 # ---------- main ----------
+def default_out():
+    """In the team repo (Web Scraping/Scripts/<this file>) -> Web Scraping/Data/baniola_tn_cars.csv"""
+    here = Path(__file__).resolve().parent
+    if here.name.lower() == "scripts":
+        return str(here.parent / "Data" / "baniola_tn_cars.csv")
+    return "data/raw/baniola_tn_cars.csv"
+
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--max-pages", type=int, default=200)
-    ap.add_argument("--out", default=f"data/raw/baniola_{datetime.now():%Y%m%d}.csv")
+    ap.add_argument("--out", default=default_out())
     ap.add_argument("--sorts", default=",recent,prix_asc,prix_desc",
                     help="comma list; each sort order reaches different ads ('' = default)")
     args = ap.parse_args()
