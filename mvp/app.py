@@ -17,7 +17,7 @@ art = charger()
 b = art["bornes"]
 
 st.title("Karhbti Price (MVP)")
-st.caption("Version avec régression linéaire.")
+st.caption("Version avec Decision Trees.")
 
 # Ordre du scénario du cahier des charges / liste figée US44
 marque = st.selectbox("Marque", sorted(art["marques"]))
