@@ -6,8 +6,8 @@ import joblib
 import numpy as np
 import pandas as pd
 from sklearn.compose import ColumnTransformer
+from sklearn.ensemble import ExtraTreesRegressor
 from sklearn.impute import SimpleImputer
-from sklearn.linear_model import LinearRegression
 from sklearn.metrics import (mean_absolute_error, mean_absolute_percentage_error,
                              mean_squared_error, r2_score)
 from sklearn.model_selection import train_test_split
@@ -23,7 +23,7 @@ CATEGORIELLES = ["marque", "modele", "carburant", "boite", "ville"]
 NUMERIQUES = ["age", "kilometrage", "puissance_fiscale"]
 
 
-def _cle(texte: str) -> str:
+def _cle(texte: object) -> str:
     t = unicodedata.normalize("NFKD", str(texte).strip().lower())
     return "".join(c for c in t if not unicodedata.combining(c))
 
@@ -37,20 +37,26 @@ def unifier_villes(serie: pd.Series) -> pd.Series:
 
 
 df = pd.read_csv(DATA, encoding="utf-8-sig")
+prix_fictifs = (df["source"] == "tayara.tn") & df["prix"].isin([1111, 1234, 12345])
+df = df.loc[~prix_fictifs].copy()
 df["ville"] = unifier_villes(df["ville"])
 df["age"] = ANNEE_REFERENCE - df["annee"]
 
 X, y = df[CATEGORIELLES + NUMERIQUES], df["prix"]
 X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, random_state=42)
 
-X_fit, y_fit = X_tr, y_tr  
-
 prep = ColumnTransformer([
     ("cat", OneHotEncoder(handle_unknown="ignore"), CATEGORIELLES),
     ("num", SimpleImputer(strategy="median"), NUMERIQUES),
 ])
-model = Pipeline([("prep", prep), ("reg", LinearRegression())])
-model.fit(X_fit, np.log(y_fit))
+model = Pipeline([
+    ("prep", prep),
+    ("reg", ExtraTreesRegressor(
+        n_estimators=200, min_samples_leaf=2, max_features=0.8,
+        n_jobs=-1, random_state=42,
+    )),
+])
+model.fit(X_tr, np.log(y_tr))
 
 pred = np.exp(model.predict(X_te))
 mae = mean_absolute_error(y_te, pred)
