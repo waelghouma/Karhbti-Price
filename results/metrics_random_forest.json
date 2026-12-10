@@ -1,0 +1,14 @@
+{
+  "mae": 8397.27,
+  "rmse": 16109.45,
+  "r2": 0.8698,
+  "mape": 14.81,
+  "cv_mae": 9918.94,
+  "empreinte": "bfea7102c729",
+  "params": {
+    "regressor__model__n_estimators": 200,
+    "regressor__model__min_samples_leaf": 1,
+    "regressor__model__max_features": 0.3,
+    "regressor__model__max_depth": 30
+ }
+}
