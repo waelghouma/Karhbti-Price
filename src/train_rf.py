@@ -57,15 +57,30 @@ def main():
     split = charger()
     X_train, _, y_train, _ = split
     grille = {
-        "regressor__model__n_estimators": [200, 400],
-        "regressor__model__max_depth": [None, 20, 30],
-        "regressor__model__min_samples_leaf": [1, 2, 4],
-        "regressor__model__max_features": [0.1, 0.3, "sqrt", 0.5],
+        "regressor__model__n_estimators": [200, 400, 600],
+        "regressor__model__max_depth": [30, None],
+        "regressor__model__min_samples_leaf": [1, 2],
+        "regressor__model__min_samples_split": [2, 4, 8],
+        "regressor__model__max_features": [0.2, 0.3, 0.4, 0.5],
+    }
+    scores = {
+        "mae": SCORING,
+        "rmse": "neg_root_mean_squared_error",
+        "r2": "r2",
+        "mape": "neg_mean_absolute_percentage_error",
     }
     recherche = RandomizedSearchCV(
         construire(RandomForestRegressor(random_state=42)), grille,
-        n_iter=20, cv=CV, scoring=SCORING, random_state=42, n_jobs=-1)
+        n_iter=40, cv=CV, scoring=scores, refit="mae",
+        random_state=42, n_jobs=-1)
     recherche.fit(X_train, y_train)
+
+    # Tableau comparatif des 40 combinaisons
+    tableau = pd.DataFrame(recherche.cv_results_).sort_values("rank_test_mae")
+    colonnes = ["params"] + [f"mean_test_{m}" for m in scores]
+    (RACINE / "results").mkdir(exist_ok=True)
+    tableau[colonnes].to_csv(RACINE / "results" / "comparaison_rf.csv", index=False)
+
     sauvegarder("random_forest", "model_rf.joblib", recherche.best_estimator_,
                 -recherche.best_score_, split, recherche.best_params_)
 
