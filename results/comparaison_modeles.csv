@@ -1,0 +1,4 @@
+,mae,rmse,r2,mape,cv_mae,gain_mae_vs_baseline_%
+linear_regression,10400.62,23522.78,0.7603,16.29,,0.0
+random_forest,10320.95,23593.12,0.7589,16.56,10064.27,0.8
+xgboost,9733.89,22005.19,0.7902,16.05,9524.59,6.4

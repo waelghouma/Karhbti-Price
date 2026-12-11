@@ -1,15 +1,15 @@
 {
-  "mae": 8208.78,
-  "rmse": 16038.09,
-  "r2": 0.871,
-  "mape": 14.53,
-  "cv_mae": 9813.3,
-  "empreinte": "bfea7102c729",
+  "mae": 10320.95,
+  "rmse": 23593.12,
+  "r2": 0.7589,
+  "mape": 16.56,
+  "split_fingerprint": "01649ffd947691c2",
   "params": {
     "regressor__model__n_estimators": 400,
     "regressor__model__min_samples_split": 2,
     "regressor__model__min_samples_leaf": 1,
     "regressor__model__max_features": 0.2,
     "regressor__model__max_depth": null
-  }
+  },
+  "cv_mae": 10064.27
 }
