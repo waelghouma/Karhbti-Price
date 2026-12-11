@@ -1,0 +1,9 @@
+﻿variable,shap_moyen_abs,effet_moyen_%,sens
+boite,0.2158,24.1,
+annee,0.2154,24.0,"plus la valeur est haute, plus le prix monte"
+puissance_fiscale,0.1174,12.5,"plus la valeur est haute, plus le prix monte"
+marque,0.1116,11.8,
+kilometrage,0.0899,9.4,"plus la valeur est haute, plus le prix baisse"
+carburant,0.0844,8.8,
+modele,0.0257,2.6,
+ville,0.0051,0.5,
