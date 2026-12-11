@@ -1,0 +1,9 @@
+{
+    "methode": "Quantiles des residus par validation croisee",
+    "niveau_confiance": 0.9,
+    "quantile_bas": -18495.716406249998,
+    "quantile_haut": 22897.496875,
+    "nombre_observations_calibration": 3675,
+    "couverture_test_pct": 88.57,
+    "largeur_moyenne_test_dt": 41230.91
+}
