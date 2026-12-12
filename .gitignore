@@ -5,7 +5,10 @@ __pycache__/
 
 # C extensions
 *.so
-
+.DS_Store
+.idea/
+.venv/
+*.joblib
 # Distribution / packaging
 .Python
 build/
