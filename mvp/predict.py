@@ -42,14 +42,10 @@ class PricePredictor:
 
         prix = float(self.model.predict(X)[0])
 
-        borne_basse = max(
-            0,
-            prix + self.calibration["quantile_bas"]
-        )
-        borne_haute = max(
-            borne_basse,
-            prix + self.calibration["quantile_haut"]
-        )
+        mae = self.calibration["mae"]
+
+        borne_basse = max(0, prix - mae)
+        borne_haute = prix + mae
 
         facteurs = self.explainer.facteurs(X, prix, n=3)
 
@@ -57,7 +53,7 @@ class PricePredictor:
             "prix": round(prix, 2),
             "borne_basse": round(borne_basse, 2),
             "borne_haute": round(borne_haute, 2),
-            "niveau_confiance": self.calibration["niveau_confiance"],
+            "mae": round(mae, 2),
             "facteurs": facteurs,
         }
 

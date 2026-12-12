@@ -102,10 +102,7 @@ if st.button("Estimer le prix", type="primary"):
             f"{resultat['prix']:,.0f} DT".replace(",", " ")
         )
 
-        st.write(
-            f"Intervalle de prédiction "
-            f"({resultat['niveau_confiance'] * 100:.0f} % nominal) :"
-        )
+        st.write(f"Fourchette indicative basée sur le MAE : ± {resultat['mae']:,.2f} DT")
 
         col1, col2 = st.columns(2)
 
