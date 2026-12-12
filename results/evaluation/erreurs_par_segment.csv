@@ -1,33 +1,33 @@
 ﻿segment,groupe,n,mae,mape
-Gamme de prix,< 25k,129,4723.0,30.0
-Gamme de prix,25-45k,318,4486.4,12.7
-Gamme de prix,45-75k,257,7959.5,13.2
-Gamme de prix,75-150k,163,15673.7,15.2
-Gamme de prix,> 150k,52,44405.3,18.7
-Année,<= 2009,130,6662.7,18.1
-Année,2010-14,165,6818.4,14.0
-Année,2015-19,222,8182.5,12.8
-Année,2020-22,257,11133.3,19.4
-Année,2023+,145,15700.0,15.6
-Fréquence du modèle,< 5,380,13320.6,19.7
-Fréquence du modèle,5-19,279,9121.4,14.6
-Fréquence du modèle,>= 20,260,5149.1,12.3
-Marque,audi,29,11854.9,11.5
-Marque,autres (< 20),253,12250.7,17.3
-Marque,bmw,50,14043.8,13.4
-Marque,chery,24,8744.7,16.1
-Marque,citroen,61,5966.9,15.5
-Marque,ford,44,5576.6,12.8
-Marque,hyundai,42,5629.7,9.0
-Marque,kia,64,7218.3,11.3
-Marque,mercedes benz,86,18328.4,27.3
-Marque,peugeot,77,6754.2,19.4
-Marque,renault,64,4247.0,12.9
-Marque,suzuki,24,6067.2,14.6
-Marque,volkswagen,101,7610.4,13.5
-carburant,diesel,174,12689.8,17.7
-carburant,electrique,3,25528.7,22.9
-carburant,essence,651,7118.5,13.8
-carburant,hybride,80,22462.1,30.2
-carburant,hybride diesel,2,30455.4,19.9
-carburant,hybride essence,9,18757.3,17.7
+Gamme de prix,< 25k,129,4635.5,29.6
+Gamme de prix,25-45k,318,4512.2,12.9
+Gamme de prix,45-75k,257,7768.2,12.8
+Gamme de prix,75-150k,163,15797.4,15.3
+Gamme de prix,> 150k,52,46319.7,19.8
+Année,<= 2009,130,6946.0,18.8
+Année,2010-14,165,7065.1,14.6
+Année,2015-19,222,8332.7,12.7
+Année,2020-22,257,10924.7,18.7
+Année,2023+,145,15770.0,15.5
+Fréquence du modèle,< 5,380,13788.9,20.1
+Fréquence du modèle,5-19,279,8937.0,14.5
+Fréquence du modèle,>= 20,260,4921.9,11.7
+Marque,audi,29,12329.1,12.0
+Marque,autres (< 20),253,12122.2,17.2
+Marque,bmw,50,14625.4,14.2
+Marque,chery,24,9636.6,17.2
+Marque,citroen,61,5719.3,14.9
+Marque,ford,44,5127.9,12.1
+Marque,hyundai,42,6282.9,9.4
+Marque,kia,64,6963.5,10.7
+Marque,mercedes benz,86,19494.0,27.8
+Marque,peugeot,77,6456.0,19.1
+Marque,renault,64,4629.3,13.8
+Marque,suzuki,24,5679.8,13.6
+Marque,volkswagen,101,7283.8,12.9
+carburant,diesel,174,13322.0,18.8
+carburant,electrique,3,29872.0,29.3
+carburant,essence,651,6958.3,13.5
+carburant,hybride,80,23146.0,29.5
+carburant,hybride diesel,2,27520.6,18.0
+carburant,hybride essence,9,18741.4,17.2

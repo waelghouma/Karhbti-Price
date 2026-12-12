@@ -1,6 +1,6 @@
 {
-    "methode": "Intervalle base sur le MAE",
-    "mae": 9807.29,
-    "couverture_test_pct": 72.25,
-    "largeur_moyenne_test_dt": 19613.55
+    "methode": "Intervalle base sur le MAE OOF",
+    "mae": 9489.89,
+    "couverture_test_pct": 71.6,
+    "largeur_moyenne_test_dt": 18979.08
 }

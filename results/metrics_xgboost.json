@@ -1,18 +1,18 @@
 {
-  "mae": 9733.89,
-  "rmse": 22005.19,
-  "r2": 0.7902,
-  "mape": 16.05,
+  "mae": 9807.29,
+  "rmse": 22160.03,
+  "r2": 0.7873,
+  "mape": 16.02,
   "split_fingerprint": "01649ffd947691c2",
   "params": {
-    "regressor__model__subsample": 0.8,
-    "regressor__model__reg_lambda": 1,
-    "regressor__model__reg_alpha": 0.1,
+    "regressor__model__subsample": 0.9,
+    "regressor__model__reg_lambda": 5,
+    "regressor__model__reg_alpha": 0.01,
     "regressor__model__n_estimators": 700,
-    "regressor__model__min_child_weight": 1,
+    "regressor__model__min_child_weight": 3,
     "regressor__model__max_depth": 8,
-    "regressor__model__learning_rate": 0.02,
-    "regressor__model__colsample_bytree": 0.7
+    "regressor__model__learning_rate": 0.08,
+    "regressor__model__colsample_bytree": 0.8
   },
-  "cv_mae": 9524.59
+  "cv_mae": 9489.89
 }

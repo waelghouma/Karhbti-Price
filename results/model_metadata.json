@@ -1,19 +1,19 @@
 {
   "modele": "xgboost",
   "baseline": "linear_regression",
-  "mae": 9733.89,
-  "mape": 16.05,
-  "gain_mae_pct": 6.41,
+  "mae": 9807.29,
+  "mape": 16.02,
+  "gain_mae_pct": 5.71,
   "gain_mae_ic95": [
-    -1.35,
-    13.37
+    -2.34,
+    12.66
   ],
   "mape_ic95": [
-    13.96,
-    19.25
+    13.99,
+    19.1
   ],
   "critere_mae_ok": false,
   "critere_mape_ok": false,
-  "marge_pct": 22.92,
-  "couverture_test_pct": 81.9
+  "marge_pct": 22.45,
+  "couverture_test_pct": 81.2
 }

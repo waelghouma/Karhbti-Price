@@ -3,10 +3,11 @@ from pathlib import Path
 import json
 import joblib
 import numpy as np
+from sklearn.model_selection import cross_val_predict
 
-from ml_common import ROOT, load_split
+from ml_common import ROOT, load_split, CV
 
-MODEL_PATH = ROOT / "models" / "model_xgb.joblib"
+MODEL_PATH = ROOT / "models" / "best_pipeline.joblib"
 OUTPUT_PATH = ROOT / "results" / "calibration_intervalle.json"
 
 
@@ -15,9 +16,13 @@ def main():
 
     model = joblib.load(MODEL_PATH)
 
-    y_pred_test = model.predict(X_test)
+    y_pred_oof = cross_val_predict(
+        model, X_train, y_train, cv=CV, n_jobs=1
+    )
 
-    mae = np.mean(np.abs(np.asarray(y_test) - y_pred_test))
+    mae = np.mean(np.abs(np.asarray(y_train) - y_pred_oof))
+
+    y_pred_test = model.predict(X_test)
 
     borne_basse = np.maximum(0, y_pred_test - mae)
     borne_haute = y_pred_test + mae
@@ -30,7 +35,7 @@ def main():
     largeur_moyenne = np.mean(borne_haute - borne_basse)
 
     resultat = {
-        "methode": "Intervalle base sur le MAE",
+        "methode": "Intervalle base sur le MAE OOF",
         "mae": round(float(mae), 2),
         "couverture_test_pct": round(float(couverture), 2),
         "largeur_moyenne_test_dt": round(float(largeur_moyenne), 2)
@@ -42,7 +47,7 @@ def main():
         json.dump(resultat, f, indent=4, ensure_ascii=False)
 
     print("Calcul de la fourchette termine.")
-    print(f"MAE : {mae:.2f} DT")
+    print(f"MAE OOF : {mae:.2f} DT")
     print(f"Couverture test : {couverture:.2f}%")
     print(f"Largeur moyenne : {largeur_moyenne:.2f} DT")
     print(f"Fichier sauvegarde : {OUTPUT_PATH}")
