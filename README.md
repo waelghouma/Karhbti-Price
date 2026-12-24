@@ -85,6 +85,101 @@ Karhbti-Price/
 └── mvp/
 ```
 
+## Extraction intelligente avec LLM
+
+Le chatbot intègre un système hybride combinant
+un Large Language Model (Google Gemini) et des
+règles d'extraction classiques (Regex).
+
+### Fonctionnalités
+
+- Extraction automatique depuis un texte libre.
+- Prise en charge du français et de l'anglais.
+- Extraction des huit caractéristiques du véhicule.
+- Conversion des valeurs numériques exprimées en texte.
+- Validation des caractéristiques avec le catalogue.
+- Vérification de la compatibilité marque-modèle.
+- Détection des informations manquantes.
+- Dialogue guidé pour compléter les informations.
+- Fallback Regex en cas d'indisponibilité de Gemini.
+
+### Configuration sous Windows PowerShell
+
+Configurer les variables d'environnement :
+
+```powershell
+$env:GEMINI_API_KEY = Read-Host "API Key"
+$env:GEMINI_MODEL = "gemini-3.1-flash-lite"
+```
+
+La clé API ne doit jamais être enregistrée
+dans le code source ou publiée sur GitHub.
+
+### Exemple d'utilisation
+
+Message utilisateur :
+
+"Je vends une Renault Clio de 2017 avec
+110 mille km, essence, boite manuelle,
+5 chevaux fiscaux a Sfax."
+
+Données extraites :
+
+```json
+{
+  "marque": "renault",
+  "modele": "clio",
+  "annee": 2017,
+  "kilometrage": 110000,
+  "carburant": "essence",
+  "boite": "manuelle",
+  "puissance_fiscale": 5,
+  "ville": "sfax"
+}
+```
+
+### Fichiers concernés
+
+- chatbot/llm_extractor.py : extraction LLM,
+  validation et extraction hybride.
+- chatbot/chatbot.py : intégration dans le dialogue.
+- tests/test_llm_extractor.py : tests automatisés.
+
+### Tests automatisés
+
+```bash
+python -m unittest discover -s tests -p "test_llm_extractor.py" -v
+```
+
+Les 12 tests automatisés couvrent la validation,
+les valeurs incorrectes, les champs manquants,
+les erreurs API, le fallback Regex et la conversation.
+
+### Lancement de l'API
+
+```bash
+python -m uvicorn chatbot.api:app --reload
+```
+
+Documentation interactive :
+
+http://127.0.0.1:8000/docs
+
+### Limites
+
+Le LLM est utilisé uniquement pour extraire
+les caractéristiques du véhicule.
+
+L'estimation du prix reste assurée par le modèle
+de Machine Learning du projet.
+
+L'extraction LLM dépend de la disponibilité
+de l'API Gemini. En cas d'erreur, le chatbot
+utilise les règles Regex existantes.
+
+Les descriptions ambiguës peuvent nécessiter
+des questions complémentaires.
+
 ## Équipe
 
 Projet tutoré – Mastère professionnel Ingénierie des systèmes d'information et Data Science.
@@ -95,3 +190,4 @@ Année universitaire 2026–2027
 **Membres :** Fatma Derouiche, Ghofrane Maddouri, Wael Ghouma, Ela Rebai, Ons Ouni et Nourine Souid.
 
 **Encadrant :** Nidhal Jelassi
+
