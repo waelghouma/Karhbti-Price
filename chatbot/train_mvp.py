@@ -16,7 +16,7 @@ from sklearn.preprocessing import OneHotEncoder
 
 RACINE = Path(__file__).resolve().parent.parent
 DATA = RACINE / "data" / "cars_cleaned.csv"     
-SORTIE = RACINE / "mvp" / "model_mvp.joblib"
+SORTIE = RACINE / "chatbot" / "model_mvp.joblib"
 
 ANNEE_REFERENCE = 2026                          
 CATEGORIELLES = ["marque", "modele", "carburant", "boite", "ville"]
