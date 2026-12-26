@@ -1,0 +1,192 @@
+$navy-950: #0a1128;
+$navy-900: #101d42;
+$blue-700: #1e3a8a;
+$blue-600: #2563eb;
+$amber: #f5b700;
+$amber-hover: #ffc933;
+$white: #ffffff;
+$border-on-dark: rgba(255, 255, 255, 0.14);
+
+:host {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+.barre {
+  background: linear-gradient(135deg, $navy-950 0%, $blue-700 100%);
+  border-bottom: 1px solid $border-on-dark;
+  box-shadow: 0 6px 24px -8px rgba(10, 17, 40, 0.45);
+}
+
+.interieur {
+  max-width: 1280px;
+  width: 94%;
+  margin-inline: auto;
+  padding: 18px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+/* ---------- MARQUE (agrandie) ---------- */
+.marque {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: $white;
+}
+
+.marque-icone {
+  width: 54px;
+  height: 34px;
+  flex-shrink: 0;
+  color: $amber;
+}
+
+.marque-texte {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 2rem; /* était 1.5rem */
+  letter-spacing: -0.03em;
+  color: $white;
+  line-height: 1;
+}
+
+.marque-accent {
+  color: $amber;
+}
+
+/* ---------- NAVIGATION ---------- */
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  margin-right: auto;
+  margin-left: 48px;
+}
+
+.nav-lien {
+  position: relative;
+  font-size: 1.2rem; /* était 0.95rem */
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+  padding: 8px 0;
+  transition: color 0.2s;
+
+  &:hover {
+    color: $white;
+  }
+
+  &.actif {
+    color: $white;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -19px;
+      height: 3px;
+      border-radius: 3px;
+      background: $amber;
+    }
+  }
+}
+
+/* ---------- ACTIONS DROITE ---------- */
+.actions-droite {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.btn-assistant {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  background: $amber;
+  color: $navy-950;
+  font: inherit;
+  font-weight: 700;
+  font-size: 1.02rem; /* agrandi */
+  padding: 12px 22px;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px -4px rgba(245, 183, 0, 0.55);
+  transition: background 0.2s, transform 0.15s;
+
+  svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+
+  &:hover {
+    background: $amber-hover;
+    transform: translateY(-1px);
+  }
+}
+
+/* ---------- LANGUES ---------- */
+.langues {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.12);
+  padding: 4px;
+  border-radius: 999px;
+  gap: 2px;
+}
+
+.langue-btn {
+  font: inherit;
+  font-size: 0.95rem; /* agrandi */
+  font-weight: 700;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+
+  &:hover:not(.actif) {
+    color: $white;
+  }
+
+  &.actif {
+    background: $white;
+    color: $navy-950;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  }
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 900px) {
+  .navigation {
+    display: none;
+  }
+
+  .marque-texte {
+    font-size: 1.5rem;
+  }
+
+  .marque-icone {
+    width: 42px;
+    height: 26px;
+  }
+
+  .btn-assistant span {
+    display: none;
+  }
+
+  .btn-assistant {
+    padding: 11px;
+    border-radius: 50%;
+  }
+}

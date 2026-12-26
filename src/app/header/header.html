@@ -1,0 +1,44 @@
+<header class="barre">
+  <div class="interieur">
+
+    <a class="marque" href="/" [attr.aria-label]="t().accueil">
+      <svg class="marque-icone" viewBox="0 0 48 28" fill="none" aria-hidden="true">
+        <path d="M7 19h34l-4-7-5-6H18l-5 6-4 7Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+        <circle cx="15" cy="20" r="3.2" stroke="currentColor" stroke-width="2.2"/>
+        <circle cx="33" cy="20" r="3.2" stroke="currentColor" stroke-width="2.2"/>
+      </svg>
+      <span class="marque-texte">
+        Karhbti <span class="marque-accent">Price</span>
+      </span>
+    </a>
+
+    <nav class="navigation">
+      <a class="nav-lien actif" href="/">{{ t().home }}</a>
+    </nav>
+
+    <div class="actions-droite">
+      <button type="button" class="btn-assistant" (click)="ouvrirChatbot()">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M21 12a8.5 8.5 0 0 1-8.5 8.5H6l-3 2.5.9-4.3A8.5 8.5 0 1 1 21 12Z"
+                stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="9" cy="12" r="1" fill="currentColor"/>
+          <circle cx="12" cy="12" r="1" fill="currentColor"/>
+          <circle cx="15" cy="12" r="1" fill="currentColor"/>
+        </svg>
+        <span>{{ t().assistant }}</span>
+      </button>
+
+      <div class="langues" role="group" [attr.aria-label]="t().langue">
+        <button type="button" class="langue-btn"
+                [class.actif]="langue() === 'fr'"
+                [attr.aria-pressed]="langue() === 'fr'"
+                (click)="langue.set('fr')">FR</button>
+        <button type="button" class="langue-btn"
+                [class.actif]="langue() === 'en'"
+                [attr.aria-pressed]="langue() === 'en'"
+                (click)="langue.set('en')">EN</button>
+      </div>
+    </div>
+
+  </div>
+</header>
