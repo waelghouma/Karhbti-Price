@@ -1,0 +1,25 @@
+{
+  "lignes": 4714,
+  "manquants": 0,
+  "modeles_distincts": 507,
+  "modeles_vus_une_fois": 181,
+  "km_valeur_plafond_ou_factice(500000/111111/123456)": 29,
+  "voitures_recentes(>=2024)_avec_km>150000": 8,
+  "annee<1990": 3,
+  "puissance_fiscale>25": 19,
+  "boite_inconnue": 14,
+  "carburants_rares(<10 lignes)": {
+    "gpl": 5,
+    "hybride diesel": 5
+  },
+  "prix": {
+    "count": 4714.0,
+    "mean": 62711.0,
+    "std": 51676.0,
+    "min": 7000.0,
+    "25%": 32000.0,
+    "50%": 46000.0,
+    "75%": 75000.0,
+    "max": 470000.0
+  }
+}
