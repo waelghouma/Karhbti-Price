@@ -14,7 +14,7 @@ from pydantic import BaseModel, Field
 from fastapi.middleware.cors import CORSMiddleware
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from mvp.predict import predict, verdict  # noqa: E402
+from chatbot.predict import predict  # noqa: E402
 
 DATA = ROOT / "data" / "data_karhbti_model_ready.csv"
 
@@ -73,7 +73,20 @@ def route_verdict(demande: DemandeVerdict):
         resultat = predict(donnees)
     except ValueError as e:
         raise HTTPException(status_code=422, detail=str(e))
-    return {**resultat, "prix_annonce": prix_annonce, **verdict(prix_annonce, resultat)}
+    prix_estime = resultat["prix"]
+    if prix_annonce < resultat["borne_basse"]:
+        evaluation = "avantageux"
+    elif prix_annonce > resultat["borne_haute"]:
+        evaluation = "eleve"
+    else:
+        evaluation = "correct"
+    ecart_pct = (prix_annonce / prix_estime - 1) * 100
+    return {
+        **resultat,
+        "prix_annonce": prix_annonce,
+        "verdict": evaluation,
+        "ecart_pct": round(ecart_pct, 2),
+    }
 
 
 @app.get("/marche/{marque}/{modele}")

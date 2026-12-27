@@ -258,6 +258,12 @@ testem.log
 __screenshots__/
 Thumbs.db
 
+# Angular frontend lives in interface/
+/interface/node_modules/
+/interface/.angular/
+/interface/out-tsc/
+/interface/coverage/
+
 
 # Compiled output
 /dist
@@ -301,3 +307,5 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+node_modules
