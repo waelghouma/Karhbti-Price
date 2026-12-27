@@ -82,7 +82,8 @@ Karhbti-Price/
 ├── models/
 ├── results/
 ├── Web Scraping/
-└── mvp/
+├── chatbot/
+└── interface/
 ```
 
 ## Extraction intelligente avec LLM
@@ -195,17 +196,18 @@ Année universitaire 2026–2027
 
 The Angular frontend was generated with Angular CLI 21.2.7.
 
-Start the development server:
+From the repository root, start the development server:
 
 ```bash
-npx ng serve
+cd interface
+npm start
 ```
 
 Open `http://localhost:4200/`. To build the frontend or run its unit tests:
 
 ```bash
-npx ng build
-npx ng test
+npm run build
+npm test
 ```
 
 For Angular CLI documentation, see the [Angular CLI overview and command reference](https://angular.dev/tools/cli).
