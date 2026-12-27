@@ -3,7 +3,7 @@ import pandas as pd
 from xgboost import XGBRegressor
 from sklearn.model_selection import RandomizedSearchCV
 
-from ml_common import (
+from training.ml_common import (
     CV, build_model, load_split, save_results
 )
 

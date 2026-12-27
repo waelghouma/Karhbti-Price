@@ -5,7 +5,7 @@ import joblib
 import numpy as np
 from sklearn.model_selection import cross_val_predict
 
-from ml_common import ROOT, load_split, CV
+from training.ml_common import ROOT, load_split, CV
 
 MODEL_PATH = ROOT / "models" / "best_pipeline.joblib"
 OUTPUT_PATH = ROOT / "results" / "calibration_intervalle.json"

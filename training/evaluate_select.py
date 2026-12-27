@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 from sklearn.model_selection import cross_val_predict
 
-from ml_common import CV, ROOT, load_split, metrics
+from training.ml_common import CV, ROOT, load_split, metrics
 
 BASELINE = "linear_regression"
 CANDIDATS = ["random_forest", "xgboost"]

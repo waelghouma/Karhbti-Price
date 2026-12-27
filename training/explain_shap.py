@@ -16,7 +16,7 @@ import numpy as np
 import pandas as pd
 import shap
 
-from ml_common import FEATURES, NUM, ROOT, load_split
+from training.ml_common import FEATURES, NUM, ROOT, load_split
 
 SORTIE = ROOT / "results" / "evaluation"
 N_MAX_GLOBAL = 600   # nb voitures du test utilisées pour le graphique global

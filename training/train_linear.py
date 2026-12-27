@@ -1,6 +1,6 @@
 from sklearn.linear_model import LinearRegression
 
-from ml_common import build_model, load_split, save_results
+from training.ml_common import build_model, load_split, save_results
 
 
 def main():
