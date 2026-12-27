@@ -191,3 +191,22 @@ Année universitaire 2026–2027
 
 **Encadrant :** Nidhal Jelassi
 
+## Frontend Angular
+
+The Angular frontend was generated with Angular CLI 21.2.7.
+
+Start the development server:
+
+```bash
+npx ng serve
+```
+
+Open `http://localhost:4200/`. To build the frontend or run its unit tests:
+
+```bash
+npx ng build
+npx ng test
+```
+
+For Angular CLI documentation, see the [Angular CLI overview and command reference](https://angular.dev/tools/cli).
+

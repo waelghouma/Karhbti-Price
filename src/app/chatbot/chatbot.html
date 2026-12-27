@@ -1,0 +1,58 @@
+@if (ouvert()) {
+  <section class="fenetre" role="dialog" [attr.aria-label]="t().titre" (keydown.escape)="ouvert.set(false)">
+    <div class="tete">
+      <span class="tete-icone" aria-hidden="true">
+        <svg viewBox="0 0 48 28" fill="none">
+          <path d="M7 19h34l-4-7-5-6H18l-5 6-4 7Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+          <circle cx="15" cy="20" r="3.2" stroke="currentColor" stroke-width="2.2"/>
+          <circle cx="33" cy="20" r="3.2" stroke="currentColor" stroke-width="2.2"/>
+        </svg>
+      </span>
+      <strong>{{ t().titre }}</strong>
+      <button type="button" (click)="recommencer()" [disabled]="chargement()">{{ t().recommencer }}</button>
+      <button type="button" class="fermer" [attr.aria-label]="t().fermer" (click)="ouvert.set(false)">✕</button>
+    </div>
+
+    <div class="fil" #fil aria-live="polite">
+      @for (m of messages(); track $index) {
+        <div class="bulle" [class.utilisateur]="m.auteur === 'utilisateur'">
+          <p>@for (morceau of m.morceaux; track $index) {@if ($odd) {<b>{{ morceau }}</b>} @else {<span>{{ morceau }}</span>}}</p>
+          @if (m.estimation; as e) {
+            <div class="estimation">
+              <small>{{ t().prix }}</small>
+              <strong>{{ dt(e.prix) }}</strong>
+              <small>{{ t().fourchette }} : {{ dt(e.borne_basse) }} – {{ dt(e.borne_haute) }}</small>
+              <ul>
+                @for (f of e.facteurs; track f.variable) {
+                  <li>
+                    <span>{{ nomVariable(f.variable) }} : {{ f.valeur }}</span>
+                    <b [class.hausse]="f.effet === 'hausse'" [class.baisse]="f.effet === 'baisse'">{{ f.impact > 0 ? '+' : '' }}{{ dt(f.impact) }}</b>
+                  </li>
+                }
+              </ul>
+            </div>
+          }
+        </div>
+      }
+      @if (chargement()) {
+        <p class="attente">{{ t().attente }}</p>
+      }
+      @if (erreur()) {
+        <p class="erreur" role="alert">{{ erreur() }}</p>
+      }
+    </div>
+
+    <form class="saisie" (ngSubmit)="envoyer()">
+      <input type="text" name="message" [(ngModel)]="saisie" maxlength="2000" autocomplete="off"
+             [placeholder]="t().saisie" [attr.aria-label]="t().saisie" />
+      <button type="submit" [disabled]="chargement()">{{ t().envoyer }}</button>
+    </form>
+  </section>
+} @else {
+  <button type="button" class="bulle-ouvrir" [attr.aria-label]="t().ouvrir" (click)="ouvert.set(true)">
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 12a8 8 0 0 1-8 8H4l2-3.5A8 8 0 1 1 21 12z" />
+    </svg>
+  </button>
+}
