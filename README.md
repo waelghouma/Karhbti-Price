@@ -249,7 +249,6 @@ Karhbti-Price/
 ├── Web Scraping/    # Scripts de collecte des annonces
 ├── chatbot/         # Dialogue, extraction LLM et API FastAPI
 ├── interface/       # Interface Angular
-├── api/           # APi avec FastApi
 └── requirements.txt # Dépendances Python
 ```
  
