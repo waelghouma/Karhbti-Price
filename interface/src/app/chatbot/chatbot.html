@@ -19,17 +19,83 @@
           <p>@for (morceau of m.morceaux; track $index) {@if ($odd) {<b>{{ morceau }}</b>} @else {<span>{{ morceau }}</span>}}</p>
           @if (m.estimation; as e) {
             <div class="estimation">
-              <small>{{ t().prix }}</small>
-              <strong>{{ dt(e.prix) }}</strong>
-              <small>{{ t().fourchette }} : {{ dt(e.borne_basse) }} – {{ dt(e.borne_haute) }}</small>
-              <ul>
-                @for (f of e.facteurs; track f.variable) {
-                  <li>
-                    <span>{{ nomVariable(f.variable) }} : {{ f.valeur }}</span>
-                    <b [class.hausse]="f.effet === 'hausse'" [class.baisse]="f.effet === 'baisse'">{{ f.impact > 0 ? '+' : '' }}{{ dt(f.impact) }}</b>
-                  </li>
-                }
-              </ul>
+              <div class="estimation-entete">
+                <div>
+                <small class="estimation-surtitre">{{ t().estimationVehicule }}</small>
+                <h2>{{ t().valeurEstimee }}</h2>
+                </div>
+              </div>
+              <strong class="prix-estime">{{ dt(e.prix) }}</strong>
+
+              <section class="section-fourchette" [attr.aria-label]="t().fourchettePrix">
+                <div class="titre-section">
+                <h3>{{ t().fourchettePrix }}</h3>
+                <span>{{ t().devise }}</span>
+                </div>
+                <div class="range-track" aria-hidden="true">
+                  <span></span>
+                  <i class="range-debut"></i>
+                  <i class="range-fin"></i>
+                </div>
+                <div class="range-valeurs">
+                  <span><small>{{ t().minimum }}</small><b>{{ dt(e.borne_basse) }}</b></span>
+                  <span><small>{{ t().maximum }}</small><b>{{ dt(e.borne_haute) }}</b></span>
+                </div>
+              </section>
+
+              <p class="note-indicative">
+                {{ t().noteIndicative }}
+              </p>
+
+              <section class="section-facteurs" [attr.aria-label]="t().facteurs">
+                <div class="titre-section">
+                  <h3>{{ t().facteurs }}</h3>
+                  <span>{{ t().importanceRelative }}</span>
+                </div>
+                <div class="facteurs" role="list">
+                  @for (f of e.facteurs; track f.variable) {
+                    <article class="facteur" role="listitem">
+                      <div class="facteur-entete">
+                        <span class="facteur-nom">{{ nomVariable(f.variable) }} : {{ f.valeur }}</span>
+                        <span
+                          class="impact-label"
+                          [class.hausse]="f.impact > 0"
+                          [class.baisse]="f.impact < 0"
+                          [class.neutre]="f.impact === 0"
+                        >
+                          {{ directionImpact(f.impact) }}
+                        </span>
+                      </div>
+                      <svg class="barre-svg" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true">
+                        <line class="axe" x1="50" y1="0" x2="50" y2="12"></line>
+                        <rect
+                          [attr.x]="debutBarre(e.facteurs, f.impact)"
+                          y="2"
+                          [attr.width]="largeurImpact(e.facteurs, f.impact)"
+                          height="8"
+                          rx="4"
+                          [attr.fill]="f.impact > 0 ? '#159B70' : f.impact < 0 ? '#E35D5B' : '#94A3B8'"
+                        ></rect>
+                      </svg>
+                      <div class="importance">
+                        <span>{{ t().importanceRelative }} : <b>{{ niveauImportance(e.facteurs, f) }}</b></span>
+                      </div>
+                      <p class="facteur-explication">{{ explicationFacteur(f.variable) }}</p>
+                    </article>
+                  }
+                </div>
+                <div class="legende">
+                  <span><i class="baisse"></i>{{ t().impactNegatif }}</span>
+                  <span><i class="hausse"></i>{{ t().impactPositif }}</span>
+                </div>
+              </section>
+
+              <button type="button" class="telecharger" (click)="telechargerEstimation(e)">
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M10 2.5v9m0 0 3.5-3.5M10 11.5 6.5 8M3.5 13.5v3h13v-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                {{ t().telecharger }}
+              </button>
             </div>
           }
         </div>
